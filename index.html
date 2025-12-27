@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Emalawi19 – App Development Company</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f6f8;
+            color: #222;
+        }
+
+        /* HEADER / INTRO */
+        header {
+            background: linear-gradient(135deg, #0a58ca, #0d6efd);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        header p {
+            font-size: 18px;
+            max-width: 850px;
+            margin: auto;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 14px 32px;
+            background: white;
+            color: #0d6efd;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #e9ecef;
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 55px 20px;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        section h2 {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 30px;
+            color: #0d6efd;
+        }
+
+        /* NEWS */
+        .news {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+
+        .news-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .news-card p {
+            padding: 16px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* SLIDESHOW */
+        .slideshow {
+            position: relative;
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+        }
+
+        .slideshow img {
+            position: absolute;
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .slideshow img.active {
+            opacity: 1;
+        }
+
+        /* CONTACT */
+        .contact-box {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0d6efd;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            margin-top: 50px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- INTRODUCTION -->
+    <header>
+        <h1>Welcome to Emalawi19</h1>
+        <p>
+            Emalawi19 is a Malawian technology company that allows users to submit
+            detailed descriptions of their app ideas. Our team designs and develops
+            secure, modern, and scalable applications that match your vision.
+        </p>
+        <a href="http://EVOK9kCMCaf3OmH:jGIK0P8tiOfVoty@localhost:21824/storage/emulated/0/Company%20/scripts/login%20.html" class="btn">Get Started</a>
+    </header>
+
+    <!-- NEWS -->
+    <section>
+        <h2>Latest News – AI & Apps</h2>
+
+        <div class="news">
+            <!-- News 1 -->
+            <div class="news-card">
+                <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995" alt="Artificial Intelligence">
+                <p>
+                    Artificial Intelligence is transforming how applications work,
+                    providing smarter automation and better user experiences.
+                </p>
+            </div>
+
+            <!-- News 2 -->
+            <div class="news-card">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475" alt="App Development">
+                <p>
+                    Modern app development focuses on performance, security,
+                    and clean design across all devices.
+                </p>
+            </div>
+
+            <!-- News 3 (Slideshow) -->
+            <div class="news-card">
+                <div class="slideshow">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b" class="active" alt="AI Future">
+                    <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1" alt="Smart Technology">
+                    <img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f" alt="Digital Innovation">
+                </div>
+                <p>
+                    AI-powered applications are shaping the future of business,
+                    innovation, and digital services worldwide.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section>
+        <h2>Contact Emalawi19</h2>
+
+        <div class="contact-box">
+            <strong>Company Name:</strong> Emalawi19<br>
+            <strong>Country of Origin:</strong> Malawi 🇲🇼<br><br>
+
+            <strong>Telephone:</strong> +265 897 568 664<br>
+            <strong>Email:</strong> emalawi19@gmail.com<br><br>
+
+            Emalawi19 provides professional app design, AI integration,
+            and software development services for individuals,
+            startups, and businesses in Malawi and beyond.
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        © 2025 Emalawi19 – Technology & App Development | Malawi
+    </footer>
+
+    <!-- SLIDESHOW SCRIPT -->
+    <script>
+        let slides = document.querySelectorAll(".slideshow img");
+        let current = 0;
+
+        setInterval(() => {
+            slides[current].classList.remove("active");
+            current = (current + 1) % slides.length;
+            slides[current].classList.add("active");
+        }, 3000);
+    </script>
+
+</body>
+</html>

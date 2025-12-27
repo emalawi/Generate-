@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Emalawi19 – Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body { margin:0; font-family: Arial, Helvetica, sans-serif; background:#f4f6f8; }
+header { background: #0d6efd; color: white; padding: 25px; text-align:center; }
+h1 { margin:0; font-size:28px; }
+.container { max-width: 900px; margin:40px auto; padding:20px; background:white; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,0.12); }
+button, input, textarea { font-family: Arial, Helvetica, sans-serif; }
+button { padding:12px 20px; background:#0d6efd; color:white; border:none; border-radius:6px; cursor:pointer; font-size:16px; margin-top:10px; }
+button:hover { background:#0a58ca; }
+form { display:flex; flex-direction:column; }
+form input, form textarea { padding:12px; margin-bottom:10px; border-radius:6px; border:1px solid #ccc; font-size:15px; width:100%; }
+.success { color:green; font-weight:bold; margin-top:10px; }
+.logout-btn { background:#dc3545; margin-top:20px; }
+.logout-btn:hover { background:#b02a37; }
+label { font-weight:bold; margin-bottom:4px; }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Welcome to Emalawi19 Dashboard</h1>
+</header>
+
+<div class="container">
+    <p id="welcomeText">Hello, user!</p>
+
+    <h2>Submit Your Detailed App Idea</h2>
+
+    <!-- Formspree Form -->
+    <form id="appForm" action="https://formspree.io/f/xvzoaepk" method="POST" enctype="multipart/form-data">
+        <label>App Name / Title</label>
+        <input type="text" name="appTitle" id="ideaTitle" placeholder="Enter app title" required>
+
+        <label>App Icon / Screenshot</label>
+        <input type="file" name="appFile" id="ideaFile" accept="image/*">
+
+        <label>Pages & Functions</label>
+        <textarea name="pagesFunctions" id="ideaPages" placeholder="Describe each page and its function" rows="5" required></textarea>
+
+        <label>UI / UX Characteristics</label>
+        <textarea name="uiCharacteristics" id="ideaUI" placeholder="Describe fonts, sizes, colors, buttons, backgrounds, icons, etc." rows="5" required></textarea>
+
+        <label>Additional Notes / Requirements</label>
+        <textarea name="additionalNotes" id="ideaNotes" placeholder="Any other details you want the developers to know" rows="4"></textarea>
+
+        <!-- Hidden fields for logged-in user -->
+        <input type="hidden" name="userName" id="userName">
+        <input type="hidden" name="userEmail" id="userEmail">
+
+        <button type="submit">Submit App Idea</button>
+    </form>
+
+    <div class="success" id="successMsg"></div>
+
+    <button class="logout-btn" onclick="logout()">Logout</button>
+</div>
+
+<script>
+let loggedEmail = localStorage.getItem("loggedInUser");
+if (!loggedEmail) {
+    window.location.href = "login.html";
+} else {
+    let user = JSON.parse(localStorage.getItem(loggedEmail));
+    document.getElementById("welcomeText").innerText = "Hello, " + user.name + "!";
+    document.getElementById("userName").value = user.name;
+    document.getElementById("userEmail").value = user.email;
+}
+
+// Show success message after form submission
+document.getElementById("appForm").addEventListener("submit", function(e){
+    setTimeout(() => {
+        document.getElementById("successMsg").innerText = "Thank you! Your app idea has been submitted successfully.";
+        document.getElementById("appForm").reset();
+    }, 100);
+});
+
+// Logout function
+function logout() {
+    localStorage.removeItem("loggedInUser");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

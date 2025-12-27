@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Emalawi19 – Login / Register</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #0a58ca, #0d6efd);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.container {
+    background: #ffffff;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    padding: 30px;
+}
+.container h2 {
+    text-align: center;
+    color: #0d6efd;
+    margin-bottom: 20px;
+}
+.form-group {
+    margin-bottom: 15px;
+}
+.form-group label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    font-size: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+.btn {
+    width: 100%;
+    padding: 13px;
+    background: #0d6efd;
+    color: white;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+.btn:hover { background: #0a58ca; }
+.switch {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+}
+.switch span {
+    color: #0d6efd;
+    cursor: pointer;
+    font-weight: bold;
+}
+.hidden { display: none; }
+.brand { text-align: center; margin-bottom: 10px; font-weight: bold; color: #333; }
+.back-home { text-align: center; margin-top: 15px; font-size: 14px; }
+.back-home a { color: #0d6efd; text-decoration: none; font-weight: bold; }
+.error { color: red; text-align: center; margin-top: 10px; font-size: 14px; }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="brand">Emalawi19 • Malawi 🇲🇼</div>
+
+    <!-- LOGIN FORM -->
+    <div id="loginForm">
+        <h2>Login</h2>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="loginEmail" placeholder="Enter your email">
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter your password">
+        </div>
+
+        <button class="btn" onclick="loginUser()">Login</button>
+
+        <div class="error" id="loginError"></div>
+
+        <div class="switch">
+            Don’t have an account?
+            <span onclick="showRegister()">Register</span>
+        </div>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div id="registerForm" class="hidden">
+        <h2>Register</h2>
+
+        <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="regName" placeholder="Enter your full name">
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="regEmail" placeholder="Enter your email">
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="regPassword" placeholder="Create a password">
+        </div>
+
+        <div class="form-group">
+            <label>Confirm Password</label>
+            <input type="password" id="regConfirmPassword" placeholder="Confirm password">
+        </div>
+
+        <button class="btn" onclick="registerUser()">Create Account</button>
+
+        <div class="error" id="regError"></div>
+
+        <div class="switch">
+            Already have an account?
+            <span onclick="showLogin()">Login</span>
+        </div>
+    </div>
+
+    <!-- BACK TO HOME -->
+    <div class="back-home">
+        <a href="http://EVOK9kCMCaf3OmH:jGIK0P8tiOfVoty@localhost:21824/storage/emulated/0/Company%20/index.html">← Back to Home</a>
+    </div>
+
+</div>
+
+<script>
+function showRegister() {
+    document.getElementById("loginForm").classList.add("hidden");
+    document.getElementById("registerForm").classList.remove("hidden");
+    document.getElementById("loginError").innerText = "";
+}
+
+function showLogin() {
+    document.getElementById("registerForm").classList.add("hidden");
+    document.getElementById("loginForm").classList.remove("hidden");
+    document.getElementById("regError").innerText = "";
+}
+
+// REGISTER USER
+function registerUser() {
+    let name = document.getElementById("regName").value.trim();
+    let email = document.getElementById("regEmail").value.trim();
+    let password = document.getElementById("regPassword").value;
+    let confirm = document.getElementById("regConfirmPassword").value;
+    let error = document.getElementById("regError");
+
+    if (!name || !email || !password || !confirm) {
+        error.innerText = "Please fill all fields!";
+        return;
+    }
+    if (password !== confirm) {
+        error.innerText = "Passwords do not match!";
+        return;
+    }
+
+    // Check if user already exists
+    if (localStorage.getItem(email)) {
+        error.innerText = "Email is already registered!";
+        return;
+    }
+
+    // Save user to localStorage
+    let user = { name, email, password };
+    localStorage.setItem(email, JSON.stringify(user));
+
+    // Auto-login after registration
+    localStorage.setItem("loggedInUser", email);
+
+    // Redirect to dashboard
+    window.location.href = "dashboard.html";
+}
+
+// LOGIN USER
+function loginUser() {
+    let email = document.getElementById("loginEmail").value.trim();
+    let password = document.getElementById("loginPassword").value;
+    let error = document.getElementById("loginError");
+
+    let storedUser = localStorage.getItem(email);
+    if (!storedUser) {
+        error.innerText = "Email not found!";
+        return;
+    }
+
+    let user = JSON.parse(storedUser);
+    if (user.password !== password) {
+        error.innerText = "Incorrect password!";
+        return;
+    }
+
+    // Save logged in user
+    localStorage.setItem("loggedInUser", email);
+
+    // Redirect to Dashboard page
+    window.location.href = "http://EVOK9kCMCaf3OmH:jGIK0P8tiOfVoty@localhost:21824/storage/emulated/0/Company%20/Dashboard%20.html";
+}
+</script>
+
+</body>
+</html>
